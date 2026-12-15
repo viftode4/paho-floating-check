@@ -1,0 +1,19 @@
+name: Floating master check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Clone paho.mqtt.c master (no tag)
+      run: git clone https://github.com/eclipse-paho/paho.mqtt.c.git
+    - name: Build paho.mqtt.c
+      run: cd paho.mqtt.c && sudo make install -j8
+    - name: Check
+      run: make
